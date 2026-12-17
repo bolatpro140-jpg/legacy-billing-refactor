@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 
@@ -26,18 +25,12 @@ class JsonOrderRepository:
             with self.path.open("r", encoding="utf-8") as file:
                 orders = json.load(file)
         except json.JSONDecodeError as error:
-            raise ValueError(
-                f"Файл заказов содержит некорректный JSON: {self.path}"
-            ) from error
+            raise ValueError(f"Файл заказов содержит некорректный JSON: {self.path}") from error
 
         if not isinstance(orders, list):
-            raise ValueError(
-                f"Формат файла заказов должен быть списком: {self.path}"
-            )
+            raise ValueError(f"Формат файла заказов должен быть списком: {self.path}")
 
         if not all(isinstance(order, dict) for order in orders):
-            raise ValueError(
-                f"Файл заказов содержит некорректные записи: {self.path}"
-            )
+            raise ValueError(f"Файл заказов содержит некорректные записи: {self.path}")
 
         return orders
