@@ -82,6 +82,30 @@ Git for Windows обычно запускает shell-хуки через уст
 5. Временно внести ошибку/грязный формат, выполнить `git commit` и показать, что pre-commit блокирует коммит; затем исправить ошибку и успешно закоммитить.
 
 ## Устная защита
-Я выбрал сервис оформления заказов, потому что в нём есть понятная бизнес-логика: проверка корзины, скидка, доставка, сохранение и отчёт. В v1 всё находилось в одном файле, поэтому изменения было сложно тестировать. В v2 я разделил код на модели, расчёт, сервис и хранилище. Вынес тарифы и скидки в словари, чтобы новые варианты добавлялись без длинных ветвлений. Бизнес-логика больше не зависит от `input()` и `print()`, поэтому её можно тестировать pytest. Quality Gate автоматически проверяет стиль и тесты перед коммитом.
+Я выбрал сервис оформления заказов, потому что в нём есть понятная бизнес-логика: проверка корзины, скидка, доставка, сохранение и отчёт. В v1 всё находилось в одном файле, поэтому изменения было сложно тестировать. В v2 я разделил код на модели, расчёт, сервис и хранилище. Вынес тарифы и скидки в словари, чтобы новые варианты добавлялись без длинных ветвлений. Бизнес-логика больше не зависит от input() и print(), поэтому её можно тестировать через pytest. Quality Gate автоматически проверяет стиль кода, форматирование и прохождение тестов перед каждым коммитом.
 
-Pre-commit hook test
+Pre-commit Quality Checks
+
+Before every Git commit, the pre-commit hook automatically runs:
+
+ruff check . — checks code quality.
+
+ruff format --check . — checks formatting.
+
+pytest -q — runs unit tests.
+
+If any check fails, the commit is cancelled.
+
+The hook is located in .git/hooks/pre-commit.
+
+## Pre-commit Quality Checks
+
+Before every Git commit, the pre-commit hook automatically runs:
+
+- `ruff check .` — checks code quality.
+- `ruff format --check .` — checks formatting.
+- `pytest -q` — runs unit tests.
+
+If any check fails, the commit is cancelled.
+
+The hook is located in `.git/hooks/pre-commit`.
