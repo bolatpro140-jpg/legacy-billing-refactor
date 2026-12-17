@@ -51,3 +51,25 @@ def test_blank_customer_rejected(tmp_path):
     service = BillingService(JsonOrderRepository(tmp_path / "orders.json"))
     with pytest.raises(ValueError, match="Клиент не указан"):
         service.create_order(" ", [OrderItem("Книга", 1, 1)])
+
+
+def test_multiple_products_total():
+    items = [
+        OrderItem("Чехол", 2000, 2),
+        OrderItem("Кабель", 1000, 3),
+    ]
+    assert calculate_subtotal(items, "NONE", "pickup") == 7000
+
+
+def test_welcome_discount():
+    items = [OrderItem("Книга", 10000, 1)]
+    assert calculate_subtotal(items, "WELCOME", "pickup") == 9500
+
+
+def test_express_delivery_fee():
+    items = [OrderItem("Мышь", 3000, 1)]
+    assert calculate_subtotal(items, "NONE", "express") == 4500
+
+def test_fractional_price_rounding():
+    items = [OrderItem("Товар", 10.555, 1)]
+    assert calculate_subtotal(items, "NONE", "pickup") == 10.55
