@@ -3,6 +3,7 @@ from billing_service.models import OrderItem
 DISCOUNTS = {"STUDENT": 0.10, "VIP": 0.20, "WELCOME": 0.05, "NONE": 0.0}
 DELIVERY_FEES = {"standard": 500.0, "express": 1500.0, "pickup": 0.0, "courier": 1000.0}
 
+
 def calculate_subtotal(items: list[OrderItem], discount_code: str, delivery_type: str) -> float:
     if not items:
         raise ValueError("Корзина пуста")
