@@ -1,5 +1,21 @@
 #!/bin/sh
 set -e
-ruff check .
-ruff format --check .
-pytest -q
+
+if [ -f ".venv/Scripts/python.exe" ]; then
+    PYTHON=".venv/Scripts/python.exe"
+elif [ -f ".venv/bin/python" ]; then
+    PYTHON=".venv/bin/python"
+else
+    PYTHON="python"
+fi
+
+echo "Running Ruff lint checks..."
+"$PYTHON" -m ruff check .
+
+echo "Checking code formatting..."
+"$PYTHON" -m ruff format --check .
+
+echo "Running tests..."
+"$PYTHON" -m pytest -q
+
+echo "All quality checks passed!"
